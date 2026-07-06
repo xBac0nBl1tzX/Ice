@@ -16,9 +16,10 @@ local Tabs = {}
 local CurrentTab = nil
 
 -- Remove old GUI
-pcall(function()
-    PlayerGui:WaitForChild("IceLibrary"):Destroy()
-end)
+local Old = PlayerGui:FindFirstChild("IceLibrary")
+if Old then
+    Old:Destroy()
+end
 
 -- ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
